@@ -432,8 +432,8 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
     <div className="pt-6 pb-16">
       {/* Editorial Hero */}
       <header className="pt-6 pb-12 border-b border-[#DFD9CE]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7">
+        <div className="flex flex-col gap-8">
+          <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-stone-500 font-medium">
               <span>The Early Warning Chain</span>
               <span aria-hidden="true">·</span>
@@ -454,7 +454,7 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="w-full max-w-4xl">
             <IllustrationFrame
               src={dominoChainImg}
               alt="Editorial woodcut illustration of four standing and tipping dominoes etched with weather instruments"
