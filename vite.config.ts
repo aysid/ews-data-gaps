@@ -6,8 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    // Served from https://aysid.github.io/ews-data-graps/ on GitHub Pages.
-    base: process.env.GITHUB_PAGES === 'true' ? '/ews-data-graps/' : '/',
+    // Relative asset paths, so the GitHub Pages site works under any repo name.
+    base: process.env.GITHUB_PAGES === 'true' ? './' : '/',
     plugins: [
       react(),
       tailwindcss(),
