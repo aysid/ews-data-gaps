@@ -1,6 +1,6 @@
 {
-  "name": "Climate Blind Spots",
-  "description": "Global atlas and audit of physical climate observation blind spots across rainfall, temperature, sea level, and river discharge.",
+  "name": "Early Warning Blind Spots",
+  "description": "The places most at risk from climate change have the least weather data. Closing those gaps in early warning systems saves lives.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

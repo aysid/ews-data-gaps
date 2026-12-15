@@ -432,8 +432,8 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
     <div className="pt-6 pb-16">
       {/* Editorial Hero */}
       <header className="pt-6 pb-12 border-b border-[#DFD9CE]">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7">
+        <div className="flex flex-col gap-8">
+          <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-stone-500 font-medium">
               <span>The Early Warning Chain</span>
               <span aria-hidden="true">·</span>
@@ -444,7 +444,7 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
               className="mt-3 font-serif font-medium tracking-tight text-stone-900 leading-[1.08]"
               style={{ fontSize: 'clamp(2.25rem, 4vw, 3.5rem)', textWrap: 'balance' }}
             >
-              Why Storms Still Turn Deadly Despite Global Forecasts
+              Where Climate Hits Hardest, We Measure Least
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-stone-700 leading-relaxed max-w-2xl">
@@ -454,55 +454,40 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <div className="lg:col-span-5">
-            <IllustrationFrame
-              src={dominoChainImg}
-              alt="Editorial woodcut illustration of four standing and tipping dominoes etched with weather instruments"
-              caption="When one stage breaks—detection, open sharing, delivery, or shelter action—the remaining dominoes fall."
-              aspectClass="aspect-[16/9]"
-            />
-          </div>
         </div>
       </header>
 
       <article className="pt-12 space-y-16">
-        {/* CHAPTER 1: THE 4 STANDING DOMINOES (Compact 4-Column Architectural Strip) */}
-        <section id="story2-dominos" className="scroll-mt-24">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mb-6">
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-stone-900">
-              How an Intact Warning Chain Saves Lives
-            </h2>
-
-            <span className="font-mono text-xs text-[#0F766E] font-semibold shrink-0">
-              Successful Scenario · All 4 stages intact · Target: 24+ hr notice
-            </span>
-          </div>
-
-          {/* 4 Side-by-Side Standing Dominoes */}
-          <div className="border border-[#0F766E]/45 bg-[#FBF9F5]">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#DFD9CE]">
-              {DOMINO_STAGES.map((stage) => (
-                <div key={stage.id} className="bg-[#FBF9F5] p-5 space-y-3">
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider font-semibold">
-                    <span className="text-stone-500">Domino {stage.step}</span>
-                    <span className="text-[#0F766E]">Standing</span>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-13 bg-[#F7F4EC] border border-[#EFEAE0] flex items-center justify-center shrink-0">
-                      <DominoGlyph stageId={stage.id} state="standing" className="w-9 h-11" />
+        {/* CHAPTER 1 (merged into the opening): picture + the four dominoes side by side */}
+        <section id="story2-dominos" className="scroll-mt-24 -mt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7">
+              <IllustrationFrame
+                src={dominoChainImg}
+                alt="Editorial woodcut illustration of four standing and tipping dominoes etched with weather instruments"
+                caption="When one stage breaks, the remaining dominoes fall."
+                aspectClass="aspect-[16/9]"
+              />
+            </div>
+            <div className="lg:col-span-5 border border-[#0F766E]/45 bg-[#FBF9F5] flex flex-col">
+              <div className="px-4 py-2.5 border-b border-[#DFD9CE] font-mono text-[11px] uppercase tracking-wider font-semibold text-[#0F766E]">
+                How an intact warning chain saves lives
+              </div>
+              <ol className="flex-1 divide-y divide-[#DFD9CE]">
+                {DOMINO_STAGES.map((stage) => (
+                  <li key={stage.id} className="flex items-start gap-3 px-4 py-3">
+                    <div className="w-9 h-11 bg-[#F7F4EC] border border-[#EFEAE0] flex items-center justify-center shrink-0">
+                      <DominoGlyph stageId={stage.id} state="standing" className="w-7 h-9" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="font-serif text-lg font-medium text-stone-900 leading-snug">
+                      <h3 className="font-serif text-base font-medium text-stone-900 leading-snug">
                         {stage.step}. {stage.title}
                       </h3>
-                      <p className="text-xs text-stone-500 leading-snug">{stage.actor}</p>
+                      <p className="text-[12.5px] leading-snug text-stone-700">{stage.intactRole}</p>
                     </div>
-                  </div>
-
-                  <p className="text-[13px] leading-relaxed text-stone-700">{stage.intactRole}</p>
-                </div>
-              ))}
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
