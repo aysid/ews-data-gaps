@@ -1,0 +1,6 @@
+{
+  "name": "Climate Blind Spots",
+  "description": "Global atlas and audit of physical climate observation blind spots across rainfall, temperature, sea level, and river discharge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
