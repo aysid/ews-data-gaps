@@ -444,7 +444,7 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
               className="mt-3 font-serif font-medium tracking-tight text-stone-900 leading-[1.08]"
               style={{ fontSize: 'clamp(2.25rem, 4vw, 3.5rem)', textWrap: 'balance' }}
             >
-              Why Storms Still Turn Deadly Despite Global Forecasts
+              Where Climate Hits Hardest, We Measure Least
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-stone-700 leading-relaxed max-w-2xl">

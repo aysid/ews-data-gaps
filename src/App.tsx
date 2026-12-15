@@ -72,7 +72,7 @@ export default function App() {
 
   const handleExportData = () => {
     const payload = {
-      title: 'Failure Points in Early Warning Systems',
+      title: 'Early Warning Blind Spots',
       exportedAt: new Date().toISOString(),
       globalKpis: GLOBAL_KPIS,
       failureModeCounts: getFailureCounts(),
@@ -91,7 +91,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'early-warning-failure-audit.json';
+    link.download = 'early-warning-blind-spots-data.json';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
