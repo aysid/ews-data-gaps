@@ -9,6 +9,7 @@ import {
   PenInkInstrument,
   SensorDisparityChart,
 } from './DominoMiniCharts';
+import dominoChainImg from '../assets/images/style_sample_domino_chain_1797285809125.jpg';
 
 export type PageRoute = 'story' | 'appendix';
 
@@ -455,7 +456,7 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
 
           <div className="lg:col-span-5">
             <IllustrationFrame
-              src="/src/assets/images/style_sample_domino_chain_1797285809125.jpg"
+              src={dominoChainImg}
               alt="Editorial woodcut illustration of four standing and tipping dominoes etched with weather instruments"
               caption="When one stage breaks—detection, open sharing, delivery, or shelter action—the remaining dominoes fall."
               aspectClass="aspect-[16/9]"
