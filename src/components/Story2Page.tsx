@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { MORTALITY_EVIDENCE } from '../data/lastMileData';
 import { VulnerabilitySensorMap } from './VulnerabilitySensorMap';
 import {
@@ -1050,17 +1050,8 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Bottom Actions into Data & Methodology */}
-          <div className="mt-10 pt-6 border-t border-[#DFD9CE] flex flex-wrap items-center justify-between gap-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('appendix')}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-stone-900 text-[#FBF9F5] hover:bg-stone-800 transition-colors cursor-pointer"
-            >
-              <span>Open Methodology &amp; Full Datasets</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-
+          {/* Back to top */}
+          <div className="mt-10 pt-6 border-t border-[#DFD9CE] flex items-center justify-end">
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
