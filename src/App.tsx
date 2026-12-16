@@ -161,11 +161,17 @@ export default function App() {
 
       <footer className="border-t border-[#DFD9CE] bg-[#F4F0E8]">
         <div className="max-w-[1280px] mx-auto px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-stone-600">
-          <p>
-            Early Warning Blind Spots · Sources: WMO GBON (Q2 2025), UNDRR MHEWS, ITU Pillar 3,
-            NOAA GHCN-Daily &amp; IGRA2, World Bank (2025), INFORM Risk (2025), ND-GAIN,
-            GRDC-Caravan, PSMSL, WMO WRD.
-          </p>
+          <div className="space-y-1.5">
+            <p className="text-stone-800">
+              Designed and built by Aysha Siddique with Google AI Studio · Terra.do Climate
+              Fellowship capstone, 2026.
+            </p>
+            <p>
+              Early Warning Blind Spots · Sources: WMO GBON (Q2 2025), UNDRR MHEWS, ITU Pillar 3,
+              NOAA GHCN-Daily &amp; IGRA2, World Bank (2025), INFORM Risk (2025), ND-GAIN,
+              GRDC-Caravan, PSMSL, WMO WRD.
+            </p>
+          </div>
           <div className="flex items-center gap-5 shrink-0">
             <button
               type="button"
