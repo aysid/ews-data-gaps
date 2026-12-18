@@ -27,10 +27,10 @@ function routeFromHash(): PageRoute {
 
 const CHAPTER_NAV_LINKS = [
   { id: 'story2-dominos', label: 'Dominoes' },
-  { id: 'story2-detection', label: '01 · Detection' },
-  { id: 'story2-transmission', label: '02 · Transmission' },
-  { id: 'story2-last-mile', label: '03 · Last Mile' },
-  { id: 'story2-who-pays', label: '04 · Who Pays' },
+  { id: 'story2-detection', label: '01 · Measure' },
+  { id: 'story2-transmission', label: '02 · Share' },
+  { id: 'story2-last-mile', label: '03 · Deliver' },
+  { id: 'story2-who-pays', label: '04 · Who Pays the Price' },
   { id: 'story2-commentary', label: 'Solutions' },
 ];
 
