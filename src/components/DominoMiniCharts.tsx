@@ -287,13 +287,13 @@ export const SensorDisparityChart: React.FC = () => {
       <div className="px-5 py-3 bg-[#F4F0E8] border-b border-[#DFD9CE] flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-serif text-base font-medium text-stone-900">
-            Sensor Disparity Across All Instruments: Share of Live Network vs. Population
+            Who has the sensors?
           </h3>
           <p className="text-xs text-stone-600 mt-0.5">
-            North America and Europe hold just{' '}
-            <strong className="text-stone-900">14.8%</strong> of people, yet host{' '}
-            <strong className="text-[#0F766E]">78%–87%</strong> of live ground gauges. Click any
-            region to isolate its share.
+            North America and Europe have{' '}
+            <strong className="text-stone-900">15%</strong> of the world’s people, but about{' '}
+            <strong className="text-[#0F766E]">80%</strong> of the ground sensors. Click a region to
+            see its share.
           </p>
         </div>
 

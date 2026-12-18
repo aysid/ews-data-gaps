@@ -217,7 +217,7 @@ const DETECTION_LAYERS: DetectionLayer[] = [
   {
     num: 'Layer 01',
     iconId: 'ground',
-    title: 'Ground Thermometers & Rain Gauges (200 × 200 km)',
+    title: 'Ground Thermometers & Rain Gauges',
     whatItDoes:
       'Measure rain and temperature where people live.',
     blindSpot:
@@ -230,25 +230,25 @@ const DETECTION_LAYERS: DetectionLayer[] = [
     whatItDoes:
       'Go up twice a day to measure winds high in the sky.',
     blindSpot:
-      'Inside thick cyclone clouds, satellites cannot see vertical wind layers. Balloons also need daily helium and disposable sensors, so budget cuts ground them first.',
+      'They need new helium and sensors every day, so they’re the first thing cut.',
   },
   {
     num: 'Layer 03',
     iconId: 'radar',
-    title: 'Storm-Scanning Radars',
+    title: 'Radars',
     whatItDoes:
-      'Doppler radars sweep hundreds of kilometers every few minutes to spot flash-flood cores, hail, and rotating cyclone eyewalls before landfall.',
+      'Spot heavy rain and storms every few minutes.',
     blindSpot:
-      'High installation costs and ongoing calibration keep many tropical coasts, mountain valleys, and island archipelagos with zero live radar coverage.',
+      'They’re expensive to build and run, so many coasts and islands have none.',
   },
   {
     num: 'Layer 04',
     iconId: 'surge',
-    title: 'Coastal Surge & Tide Gauges',
+    title: 'Tide gauges',
     whatItDoes:
-      'Harbor and reef gauges track rising ocean water in real time so coastal towns know whether a storm brings minor flooding or a lethal wall of water.',
+      'Show how fast the sea is rising in a storm.',
     blindSpot:
-      'On exposed river deltas and low-lying islands, broken or outdated gauges leave forecasters estimating storm surge from rough models.',
+      'Where they’re broken, forecasters have to guess how big the flood will be.',
   },
 ];
 
