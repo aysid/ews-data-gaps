@@ -285,7 +285,7 @@ const DETECTION_LAYERS: DetectionLayer[] = [
     whatItDoes:
       'Measure rain and temperature where people live.',
     blindSpot:
-      'Satellites estimate cloud height from space, but cannot confirm how much rain actually hits saturated soil without ground gauges.',
+      'Without them, no one knows how much rain really fell.',
   },
   {
     num: 'Layer 02',
