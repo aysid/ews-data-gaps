@@ -193,15 +193,15 @@ export const VULNERABILITY_OVERLAP_METRICS: VulnerabilityComparison[] = [
 export const MORTALITY_EVIDENCE = [
   {
     stat: '~6× higher',
-    label: 'Disaster mortality rate with limited early warnings',
+    label: 'More deaths where warning systems are weak',
     detail:
-      'Countries with limited-to-moderate Multi-Hazard Early Warning Systems suffer nearly six times higher disaster-related death rates than countries with substantial or comprehensive coverage (UNDRR / WMO).',
+      'Countries with weak warning systems have about 6 times more disaster deaths than countries with strong ones (UNDRR / WMO).',
   },
   {
     stat: '>90% of 2M',
-    label: 'Weather & climate disaster deaths (1970–2021) in developing nations',
+    label: 'Of climate disaster deaths happen in poorer countries',
     detail:
-      'While richer nations recorded ~60% of the $4.3 trillion in insured and asset losses, developing countries, LDCs, and SIDS absorbed over 90% of the ~2 million lives lost (WMO Atlas).',
+      'That’s about 2 million people since 1970. Rich countries lose more money, but poorer countries lose more lives (WMO Atlas).',
   },
   {
     stat: '50k → <20k/yr',

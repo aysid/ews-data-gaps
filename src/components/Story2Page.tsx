@@ -219,16 +219,16 @@ const DETECTION_LAYERS: DetectionLayer[] = [
     iconId: 'ground',
     title: 'Ground Thermometers & Rain Gauges (200 × 200 km)',
     whatItDoes:
-      'Automated surface stations anchor forecasts to real temperatures, humidity, air pressure, and localized downpours at street level.',
+      'Measure rain and temperature where people live.',
     blindSpot:
       'Satellites estimate cloud height from space, but cannot confirm how much rain actually hits saturated soil without ground gauges.',
   },
   {
     num: 'Layer 02',
     iconId: 'balloon',
-    title: 'Twice-Daily Weather Balloons (Up to 30 km)',
+    title: 'Weather balloons',
     whatItDoes:
-      'Hydrogen or helium balloons carry sensors through the atmosphere twice a day, measuring vertical wind shear, moisture, and pressure layers.',
+      'Go up twice a day to measure winds high in the sky.',
     blindSpot:
       'Inside thick cyclone clouds, satellites cannot see vertical wind layers. Balloons also need daily helium and disposable sensors, so budget cuts ground them first.',
   },
@@ -255,35 +255,35 @@ const DETECTION_LAYERS: DetectionLayer[] = [
 const LAST_MILE_STEPS = [
   {
     step: '01',
-    who: 'National Meteorological & Hydrological Service',
+    who: 'Weather office',
     role: 'Triggers the Hazard Alert',
-    owns: 'Watches live radar, river crests, and storm models against local flood or wind thresholds to issue a geo-targeted warning zone.',
+    owns: 'Spots the danger and issues a warning.',
     delay:
-      'Thin Domino 1 sensors force overly wide warning zones that breed false-alarm fatigue—or desks lack 24/7 overnight shift staffing.',
+      'Too few sensors means warnings cover too big an area, so people stop trusting them. Some offices have no one on at night.',
   },
   {
     step: '02',
-    who: 'National Disaster Management Office',
+    who: 'Disaster office',
     role: 'Approves & Translates Into Action',
-    owns: 'Authorizes public release and converts technical weather numbers into plain, Common Alerting Protocol (CAP) instructions (“1.5 m surge in Zone B—evacuate before 18:00”).',
+    owns: 'Approves the warning and turns it into clear instructions, like “leave Zone B before 6 pm.”',
     delay:
-      'Split chains of command leave forecasters waiting hours for political sign-off from separate interior or civil-defense ministries while storms accelerate.',
+      'Forecasters can wait hours for someone to sign off while the storm gets closer.',
   },
   {
     step: '03',
-    who: 'Telecom Regulators & Broadcasters',
+    who: 'Phone companies and broadcasters',
     role: 'Relays Across Networks & Airwaves',
-    owns: 'Routes standardized CAP feeds automatically to mobile carrier gateways, AM/FM radio stations, television crawls, and municipal siren controllers inside the hazard polygon.',
+    owns: 'Send the alert to phones, radio, TV and sirens.',
     delay:
-      'Only ~21% of countries (37–45 nations) run live Cell Broadcast tower hardware, and many local radio stations lack automated CAP receivers—forcing manual newsroom calls at night.',
+      'Most countries can’t alert every phone at once. Many radio stations still get warnings by a phone call.',
   },
   {
     step: '04',
-    who: 'Local Authorities, Red Cross & Faith Volunteers',
+    who: 'Local leaders and volunteers',
     role: 'Reaches Offline Homes & Guides Shelter',
-    owns: 'Mobilizes coastal sirens, mosque or church loudspeakers, fishing-boat VHF radios, and neighborhood volunteers to assist elderly, disabled, and off-grid households.',
+    owns: 'Use sirens, loudspeakers and door-to-door visits to reach people without phones.',
     delay:
-      'Alerts sent only in a capital city’s dominant language—or without accessible nearby shelter routes—leave rural, maritime, and informal settlements behind.',
+      'Alerts in only one language, or with no shelter nearby, leave many people behind.',
   },
 ];
 
@@ -419,7 +419,7 @@ const BANGLADESH_MILESTONES: BangladeshMilestone[] = [
     dotColor: '#0F766E',
     effortHeadline: 'Payoff · Full Ground Chain Held',
     effortDetail:
-      '76,000+ CPP volunteers, radar tracking, and 14,000+ shelters moved ~750,000 people to safety before landfall—keeping direct fatalities at zero.',
+      '76,000 volunteers, radar and 14,000 shelters helped 750,000 people leave before the storm hit. No one died directly.',
   },
 ];
 
@@ -435,9 +435,7 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
         <div className="flex flex-col gap-8">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-widest text-stone-500 font-medium">
-              <span>The Early Warning Chain</span>
-              <span aria-hidden="true">·</span>
-              <span>From Ground Sensors to Doorstep Action</span>
+              <span>How a warning gets from the sky to your door</span>
             </div>
 
             <h1
@@ -448,9 +446,8 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
             </h1>
 
             <p className="mt-4 text-base sm:text-lg text-stone-700 leading-relaxed max-w-2xl">
-              An early warning system works like four standing dominoes. Keep all four standing—from
-              weather detection to doorstep evacuation—and disaster death rates drop nearly six-fold.
-              Topple any single domino, and downstream protection collapses before a storm hits.
+              An early warning system is like four dominoes in a row. When all four stand, disaster
+              deaths drop about six times. When one falls, the rest fall too.
             </p>
           </div>
 
@@ -465,7 +462,6 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
               <IllustrationFrame
                 src={dominoChainImg}
                 alt="Editorial woodcut illustration of four standing and tipping dominoes etched with weather instruments"
-                caption="When one stage breaks, the remaining dominoes fall."
                 aspectClass="aspect-[16/9]"
               />
             </div>
@@ -495,21 +491,18 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
         {/* CHAPTER 2: DOMINO 1: PRIMER ON DETECTION (Lead Prose -> 4-Col Hardware Strip -> 3-Col Insights) */}
         <section id="story2-detection" className="border-t border-[#DFD9CE] pt-14 scroll-mt-24">
           <h2 className="mb-5 font-serif text-2xl sm:text-3xl font-medium text-stone-900">
-            Domino 1: Four Physical Layers Before a Warning Can Start
+            Domino 1: Measure the weather
           </h2>
 
           {/* Lead Explanation Directly Under Title */}
           <div className="max-w-3xl text-[15.5px] leading-[1.78] text-stone-800 space-y-4">
             <p className="first-letter:text-5xl first-letter:font-serif first-letter:font-semibold first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none first-letter:text-stone-900">
-              Forecasts only get as accurate as the physical measurements feeding them. Before a
-              warning can start, meteorologists need continuous local readings from the ground, the
-              upper atmosphere, storm radars, and exposed coasts—wherever that hardware is missing,
-              global models fly blind.
+              A forecast is only as good as the measurements behind it. Where sensors are missing,
+              forecasters are guessing.
             </p>
             <p>
-              Weather satellites spot broad cloud spirals from orbit, yet thick storm tops hide
-              what matters most at human height: how hard wind is shearing inside a cyclone, whether
-              rain is soaking a hillside, or how fast water is piling onto a harbor wall.
+              Satellites see clouds from above. They can’t tell how much rain hits the ground or
+              how fast the sea is rising.
             </p>
           </div>
 
@@ -552,7 +545,7 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
           <div className="mt-7 border border-[#DFD9CE] bg-[#FBF9F5]">
             <div className="px-5 py-3 bg-[#F4F0E8] border-b border-[#DFD9CE]">
               <h3 className="font-serif text-base font-medium text-stone-900">
-                Key Challenges &amp; Insights in Physical Detection
+                Why this happens
               </h3>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#DFD9CE]">
@@ -561,13 +554,11 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                   Challenge A · Local Truth
                 </div>
                 <h4 className="mt-1.5 font-serif text-lg font-medium text-stone-900 leading-snug">
-                  Missing “Local Truth” Forces Vague Warnings
+                  Warnings are too vague
                 </h4>
                 <p className="mt-2.5 text-[13px] text-stone-700 leading-relaxed">
-                  Global models divide the world into wide squares, and satellites only read cloud
-                  tops. Without local gauges and balloons beneath them, forecasters cannot tell
-                  which hillside will flash-flood or which narrow bay will surge—forcing overly
-                  broad, county-wide alerts that leave hard-hit streets unprepared.
+                  Without local sensors, forecasters can’t tell which street will flood, so they
+                  warn a whole region.
                 </p>
               </div>
               <div className="p-5">
@@ -575,13 +566,11 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                   Challenge B · Siting Gaps
                 </div>
                 <h4 className="mt-1.5 font-serif text-lg font-medium text-stone-900 leading-snug">
-                  Local Siting Still Misses High-Danger Zones
+                  Sensors are in the wrong places
                 </h4>
                 <p className="mt-2.5 text-[13px] text-stone-700 leading-relaxed">
-                  Nations broadly know their cyclone coasts and flood basins, yet stations still
-                  miss danger zones: rapid informal growth creates new flood corridors faster than
-                  maps update, and tight budgets place hardware near airports and paved roads rather
-                  than remote watersheds or outer islands.
+                  They sit near airports and roads, where they’re easy to reach, not where floods
+                  hit.
                 </p>
               </div>
               <div className="p-5">
@@ -589,12 +578,10 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                   Challenge C · Daily Budgets
                 </div>
                 <h4 className="mt-1.5 font-serif text-lg font-medium text-stone-900 leading-snug">
-                  One-Time Equipment Grants Don’t Pay for Operations
+                  Money pays for machines, not repairs
                 </h4>
                 <p className="mt-2.5 text-[13px] text-stone-700 leading-relaxed">
-                  Donors frequently fund weather stations or launchers upfront, then leave countries
-                  to pay for repairs, replacement parts, and trained crews every day afterward. When
-                  annual budgets shrink, recurring launch sites go dark first.
+                  When budgets shrink, stations go dark.
                 </p>
               </div>
             </div>
@@ -602,26 +589,24 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
 
           <MiniDominoCascade
             brokenIndex={0}
-            headline="Blank spots at ground level blind the entire chain"
-            takeaway="Without local thermometers, balloons, radars, and surge gauges feeding live models, downstream forecasts start vague or late—no matter how fast phones or sirens work."
+            headline="No measurements, no warning."
+            takeaway="If we don’t measure, phones and sirens have nothing useful to say."
           />
         </section>
 
         {/* CHAPTER 3: DOMINO 2: BEYOND HARDWARE (Lead Prose -> 3-Col Failure Matrix) */}
         <section id="story2-transmission" className="border-t border-[#DFD9CE] pt-14 scroll-mt-24">
           <h2 className="mb-5 font-serif text-2xl sm:text-3xl font-medium text-stone-900">
-            Domino 2: Hardware Is Only Half the Job—What Is Still Reporting Live?
+            Domino 2: Share the data
           </h2>
 
           <div className="max-w-3xl text-[15.5px] leading-[1.78] text-stone-800 space-y-4">
             <p>
-              Seeing a weather station on a map does not mean it is reporting today. Official
-              inventories often still count every thermometer, rain gauge, and river post installed
-              over decades—even when a large share no longer reaches live forecast desks.
+              A station on a map isn’t always working. Many are still counted years after they
+              stopped sending data.
             </p>
             <p>
-              Installing instruments is only half the job. Even intact hardware fails Domino 2
-              whenever live telemetry drops out—or stays locked behind borders and paywalls.
+              A working gauge is useless if its data never reaches the forecasters.
             </p>
           </div>
 
@@ -631,7 +616,7 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
           <div className="mt-8 border border-[#DFD9CE] bg-[#FBF9F5]">
             <div className="px-5 py-3 bg-[#F4F0E8] border-b border-[#DFD9CE]">
               <h3 className="font-serif text-base font-medium text-stone-900">
-                Three Ways Live Data Streams Break Down
+                Three reasons data stops flowing
               </h3>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#DFD9CE]">
@@ -640,13 +625,10 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                   Failure A · Silent Pipes
                 </div>
                 <h4 className="mt-1.5 font-serif text-lg font-medium text-stone-900 leading-snug">
-                  Stations Built, Live Telemetry Quietly Died
+                  Dead batteries and phone plans
                 </h4>
                 <p className="mt-2.5 text-[13px] text-stone-700 leading-relaxed">
-                  Automated weather stations depend on small everyday plumbing: solar batteries that
-                  corrode, cellular data plans that lapse during budget freezes, and older 2G or 3G
-                  networks being shut down. A gauge can sit intact in a field while its modem stops
-                  calling home—disappearing completely from live forecast feeds.
+                  The gauge still stands, but it stops sending data.
                 </p>
               </div>
 
@@ -655,14 +637,11 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                   Failure B · Closed Borders
                 </div>
                 <h4 className="mt-1.5 font-serif text-lg font-medium text-stone-900 leading-snug">
-                  Working River Gauges Held Back by Borders &amp; Agency Silos
+                  Borders and silos
                 </h4>
                 <p className="mt-2.5 text-[13px] text-stone-700 leading-relaxed">
-                  Major flood rivers cross national borders, yet upstream agencies often treat
-                  river-level data as sensitive security or water-rights information. Even inside a
-                  single country, water boards, hydropower dams, and weather services frequently keep
-                  measurements in separate databases that never reach downstream warning offices in
-                  real time.
+                  Countries upstream don’t always share river data. Even agencies in the same country
+                  keep it to themselves.
                 </p>
               </div>
 
@@ -671,13 +650,11 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                   Failure C · Commercial Paywalls
                 </div>
                 <h4 className="mt-1.5 font-serif text-lg font-medium text-stone-900 leading-snug">
-                  High-Resolution Forecasts Locked Behind Paid Contracts
+                  Paywalls
                 </h4>
                 <p className="mt-2.5 text-[13px] text-stone-700 leading-relaxed">
-                  Some national agencies and private risk firms sell their sharpest local weather
-                  feeds to airlines, shipping companies, and insurers instead of publishing them
-                  openly. Local mayors and small island emergency offices—the very people organizing
-                  evacuations—are left working with coarse, delayed summaries.
+                  The best local forecasts are sold to airlines and insurers. Local emergency teams
+                  get rougher, slower data.
                 </p>
               </div>
             </div>
@@ -686,29 +663,26 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
           <MiniDominoCascade
             brokenIndex={1}
             headline="Broken data pipes stall warnings even where sensors stand"
-            takeaway="Intact gauges protect nobody if dead modems silence readings, river boards withhold upstream crests at borders, or commercial paywalls lock local warning offices out."
+            takeaway="A working gauge protects no one if its data is stuck."
           />
         </section>
 
         {/* CHAPTER 4: DOMINO 3: THE LAST MILE (Lead Prose -> 4-Col Detailed Institutional Handoff Relay) */}
         <section id="story2-last-mile" className="border-t border-[#DFD9CE] pt-14 scroll-mt-24">
           <h2 className="mb-5 font-serif text-2xl sm:text-3xl font-medium text-stone-900">
-            Domino 3: From the Forecast Desk to Cell Towers, Sirens, and Doorsteps
+            Domino 3: Deliver the warning
           </h2>
 
           {/* Single-Column Narrative Lead Directly Under Title */}
           <div className="max-w-3xl text-[15.5px] leading-[1.78] text-stone-800 space-y-4">
             <p>
-              A spotless forecast trapped inside a government office saves nobody. Moving an urgent
-              alert from a meteorologist’s desk to a family asleep near a rising river takes a rapid
-              relay across four groups—and every handoff delay burns hours.
+              A perfect forecast stuck in an office saves no one. The warning passes through four
+              groups before it reaches a family, and each handoff takes time.
             </p>
             <p>
-              Nearly everyone now lives within reach of a mobile signal, yet ordinary text messages
-              jam when thousands of people call at once during a storm. Geo-fenced{' '}
-              <strong className="text-stone-900">Cell Broadcast</strong> cuts through that traffic in
-              seconds, while battery-powered radios, coastal sirens, and local volunteers keep
-              warnings moving if winds knock out power lines.
+              Normal texts jam when everyone uses their phone at once.{' '}
+              <strong className="text-stone-900">Cell Broadcast</strong> sends an alert to every phone
+              in an area within seconds. Radios, sirens and volunteers help when the power is out.
             </p>
           </div>
 
@@ -718,7 +692,7 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
           <div className="mt-8 border border-[#DFD9CE] bg-[#FBF9F5]">
             <div className="px-5 py-3 bg-[#F4F0E8] border-b border-[#DFD9CE]">
               <h3 className="font-serif text-base font-medium text-stone-900">
-                The Institutional Handoff Relay: Who Owns Each Step &amp; Where Warnings Break
+                Who passes the warning along, and where it gets stuck
               </h3>
             </div>
             <div className="bg-[#DFD9CE] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px">
@@ -749,22 +723,21 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
 
           <MiniDominoCascade
             brokenIndex={2}
-            headline="A stalled handoff wastes the hours a forecast bought"
-            takeaway="Even accurate sensors and open feeds fail when warnings wait on overnight signatures, bottleneck in SMS queues, or miss offline homes without radios, sirens, or volunteers."
+            headline="A slow handoff wastes the time the forecast bought."
+            takeaway="Good data still fails if the warning waits for a signature or never reaches homes without phones."
           />
         </section>
 
         {/* CHAPTER 5: DOMINO 4: HUMAN IMPACT (Lead Prose -> Stats + Map Spotlights -> Map) */}
         <section id="story2-who-pays" className="border-t border-[#DFD9CE] pt-14 scroll-mt-24">
           <h2 className="mb-5 font-serif text-2xl sm:text-3xl font-medium text-stone-900">
-            Domino 4: Who Pays the Price When Dominoes Fall?
+            Domino 4: Who pays the price?
           </h2>
 
           {/* Full-Measure Explanation Directly Under Title */}
           <p className="max-w-3xl text-[15.5px] leading-[1.78] text-stone-800">
-            Broken warning chains are not harmless technical gaps. Communities living under falling
-            dominoes suffer vastly higher loss of life wherever dense populations, fragile nations,
-            and front-line islands meet missing sensors and thin last-mile relays.
+            When warnings fail, people die. The risk is highest where many people live, governments
+            are stretched, and sensors are missing.
           </p>
 
           {/* 2-Column Mortality Evidence Strip */}
@@ -788,16 +761,14 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
         {/* CHAPTER 6: COMMENTARY (Lead Essay -> Quote + Bangladesh Trajectory Visual -> 2x2 Solutions Grid) */}
         <section id="story2-commentary" className="border-t border-[#DFD9CE] pt-14 scroll-mt-24">
           <h2 className="mb-5 font-serif text-2xl sm:text-3xl font-medium text-stone-900">
-            Keeping All Four Dominoes Standing Together
+            Keeping all four dominoes standing
           </h2>
 
           {/* Lead Essay Directly Under Title */}
           <div className="max-w-3xl text-[15.5px] leading-[1.78] text-stone-800">
             <p className="first-letter:text-5xl first-letter:font-serif first-letter:font-semibold first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-none first-letter:text-stone-900">
-              Early warning failures are rarely mysteries of physics—they are gaps in upkeep, open
-              data, and institutional handoffs. Keeping all four dominoes standing together is one of
-              the highest-return public investments available: just 24 hours of advance notice can cut
-              storm asset damage by up to 30% while giving families time to reach safety.
+              Warnings usually fail because of broken upkeep, closed data and slow handoffs, not hard
+              science. Fixing them pays off: one day’s warning can cut storm damage by up to 30%.
             </p>
           </div>
 
@@ -805,9 +776,8 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-5 flex items-center py-6 px-6 border-t border-b border-[#D6CEBE] bg-[#FBF9F5]">
               <blockquote className="font-serif italic text-lg sm:text-xl leading-relaxed text-stone-900">
-                “Bangladesh cut cyclone deaths from hundreds of thousands in 1970 to near-zero during
-                2023’s Cyclone Mocha—not with one magic satellite, but by keeping detection, trusted
-                warnings, sirens, volunteers, and nearby shelters standing together.”
+                “Bangladesh went from 300,000 cyclone deaths in 1970 to zero direct deaths in 2023.
+                It didn’t take a magic satellite. It took keeping every domino standing.”
               </blockquote>
             </div>
 
@@ -819,7 +789,7 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                     Case Study · Bangladesh Cyclone Resilience (1970–2023)
                   </div>
                   <p className="text-xs text-stone-600 mt-0.5">
-                    Select any storm milestone to trace how ground infrastructure cut fatalities.
+                    Click a storm to see how deaths fell.
                   </p>
                 </div>
                 <span className="font-mono text-[11px] text-stone-500">
@@ -1001,12 +971,11 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                   Priority 01 · Domino 1
                 </div>
                 <h4 className="mt-1.5 font-serif text-lg font-medium text-stone-900 leading-snug">
-                  Fund Daily Operations, Not Only One-Off Hardware
+                  Pay for upkeep, not just new machines
                 </h4>
                 <p className="mt-2.5 text-[13px] leading-relaxed text-stone-700">
-                  UN observation-financing grants (SOFF) now cover ongoing station upkeep and
-                  balloon consumables in countries such as Maldives, Ethiopia, and Guyana so live
-                  weather feeds stay online after year one.
+                  A UN fund (SOFF) now pays to keep stations running in places like the Maldives,
+                  Ethiopia and Guyana.
                 </p>
               </div>
               <div className="bg-[#FBF9F5] p-5">
@@ -1014,12 +983,10 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                   Priority 02 · Domino 2
                 </div>
                 <h4 className="mt-1.5 font-serif text-lg font-medium text-stone-900 leading-snug">
-                  Reconnect Silent Gauges and Share River Data Openly
+                  Turn silent gauges back on and share river data
                 </h4>
                 <p className="mt-2.5 text-[13px] leading-relaxed text-stone-700">
-                  Reconnecting existing stations and opening domestic river pools—as Brazil, Chile,
-                  and South Africa have done alongside open global models and NASA/CNES river-height
-                  satellites (SWOT)—unlocks live data faster than waiting years to pour new concrete.
+                  Brazil, Chile and South Africa have done this. It’s faster than building new ones.
                 </p>
               </div>
               <div className="bg-[#FBF9F5] p-5">
@@ -1027,12 +994,10 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                   Priority 03 · Domino 3
                 </div>
                 <h4 className="mt-1.5 font-serif text-lg font-medium text-stone-900 leading-snug">
-                  Automate Cell Broadcast While Keeping Radios and Sirens Live
+                  Let weather offices send phone alerts directly
                 </h4>
                 <p className="mt-2.5 text-[13px] leading-relaxed text-stone-700">
-                  Pre-authorizing weather offices to push geo-fenced tower alerts (as Chile’s SAE
-                  system requires) removes manual clearance delays, while solar radios and
-                  volunteer networks protect offline households.
+                  Chile already does this. Keep radios and volunteers for people who are offline.
                 </p>
               </div>
               <div className="bg-[#FBF9F5] p-5">
@@ -1040,11 +1005,11 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
                   Priority 04 · Domino 4
                 </div>
                 <h4 className="mt-1.5 font-serif text-lg font-medium text-stone-900 leading-snug">
-                  Target Blind Spots Where Human Exposure Peaks
+                  Spend first where risk is highest
                 </h4>
                 <p className="mt-2.5 text-[13px] leading-relaxed text-stone-700">
-                  Directing adaptation money first to crowded floodplains and dark island nations
-                  closes the gap where early warnings save the greatest number of lives per dollar.
+                  Crowded floodplains and small islands. That’s where warnings save the most lives
+                  per dollar.
                 </p>
               </div>
             </div>

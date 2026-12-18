@@ -410,10 +410,8 @@ export const SensorDisparityChart: React.FC = () => {
             </span>
           ) : (
             <span>
-              Notice Africa (18.9% of world population): only{' '}
-              <strong className="text-[#9A3412]">2.7%</strong> of thermometers,{' '}
-              <strong className="text-[#9A3412]">0.8%</strong> of rain gauges,{' '}
-              <strong className="text-[#9A3412]">0.8%</strong> of recent tide gauges, and{' '}
+              Africa has 19% of the world’s people, but less than{' '}
+              <strong className="text-[#9A3412]">1%</strong> of its rain gauges and just{' '}
               <strong className="text-[#9A3412]">37</strong> radars.
             </span>
           )}
@@ -543,7 +541,7 @@ export const InstalledVsLiveChart: React.FC = () => {
 
     return {
       global: {
-        summary: 'Globally, 58%–90% of installed stations across networks no longer report live.',
+        summary: 'More than half of the world’s stations no longer send live data. For river gauges, it’s 9 in 10.',
         rows: mapToRows(aggregate(allCountries), true),
       },
       africa: {
@@ -564,7 +562,7 @@ export const InstalledVsLiveChart: React.FC = () => {
       <div className="px-5 py-3 bg-[#F4F0E8] border-b border-[#DFD9CE] flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="font-serif text-base font-medium text-stone-900">
-            Installed Historically vs. Still Reporting Live Across Instrument Networks
+            Built vs. still working
           </h3>
           <p className="text-xs text-stone-600 mt-0.5">{current.summary}</p>
         </div>
@@ -652,8 +650,7 @@ export const InstalledVsLiveChart: React.FC = () => {
 
         <div className="pt-2 border-t border-[#EFEAE0] flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500">
           <span>
-            Each bar shows the full historically installed inventory (100%) split between stations
-            still reporting today and stations that dropped offline or stopped sharing.
+            Each bar is every station ever built. The colored part is what still works today.
           </span>
           <span className="font-mono text-[10px]">
             Sources: NOAA GHCN-D, IGRA2, PSMSL, GRDC
@@ -665,12 +662,12 @@ export const InstalledVsLiveChart: React.FC = () => {
 };
 
 const FUNNEL_PLAIN_LABELS: Record<string, string> = {
-  'mobile-signal': 'Live within mobile signal range',
-  'cap-policy': 'Countries with standard alert rules on paper',
-  'mhews-global': 'Countries reporting an active warning system',
-  'mhews-sids': 'Small island states with an active warning system',
-  'cap-operational': 'Weather offices sustaining 24/7 automated alerts',
-  'cell-broadcast': 'Countries running live geo-fenced Cell Broadcast',
+  'mobile-signal': 'People with phone signal',
+  'cap-policy': 'Countries with warning rules on paper',
+  'mhews-global': 'Countries with a working warning system',
+  'mhews-sids': 'Small island countries with a working system',
+  'cap-operational': 'Weather offices that send alerts day and night',
+  'cell-broadcast': 'Countries that can alert every phone in an area',
 };
 
 export const LastMileFunnelChart: React.FC = () => {
@@ -683,11 +680,11 @@ export const LastMileFunnelChart: React.FC = () => {
     <div className="mt-8 border border-[#DFD9CE] bg-[#FBF9F5]">
       <div className="px-5 py-3 bg-[#F4F0E8] border-b border-[#DFD9CE]">
         <h3 className="font-serif text-base font-medium text-stone-900">
-          The Last-Mile Funnel: Why Cell Signal Reach Does Not Equal a Delivered Alert
+          Phone signal isn’t the same as a warning
         </h3>
         <p className="text-xs text-stone-600 mt-0.5">
-          Nearly everyone lives under a mobile tower, yet only ~21% of countries push live
-          geo-fenced Cell Broadcast alerts. Select any tier for details.
+          Almost everyone has phone signal, but only about 1 in 5 countries can alert every phone
+          in a danger zone. Click a bar for details.
         </p>
       </div>
 
