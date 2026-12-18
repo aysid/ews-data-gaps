@@ -9,7 +9,6 @@ import {
   PenInkInstrument,
   SensorDisparityChart,
 } from './DominoMiniCharts';
-import dominoChainImg from '../assets/images/style_sample_domino_chain_1797285809125.jpg';
 
 export type PageRoute = 'story' | 'appendix';
 
@@ -81,17 +80,19 @@ interface DominoGlyphProps {
   className?: string;
 }
 
-const DominoGlyph: React.FC<DominoGlyphProps> = ({ stageId, state, className = 'w-8 h-10' }) => {
-  const fill =
-    state === 'broken' ? '#C2410C' : state === 'toppled' ? '#78716C' : '#0F766E';
-  const stroke =
-    state === 'broken' ? '#9A3412' : state === 'toppled' ? '#57534E' : '#134E4A';
-  const rotation = state === 'broken' ? 'rotate(22 24 48)' : state === 'toppled' ? 'rotate(64 24 48)' : '';
+const dominoColors = (state: DominoGlyphProps['state']) => ({
+  fill: state === 'broken' ? '#C2410C' : state === 'toppled' ? '#78716C' : '#0F766E',
+  stroke: state === 'broken' ? '#9A3412' : state === 'toppled' ? '#57534E' : '#134E4A',
+});
 
+/** The domino face (body, instrument icon, divider, pips, crack), drawn in a 48 × 56 box. */
+const DominoFace: React.FC<{ stageId: DominoStage['id']; state: DominoGlyphProps['state'] }> = ({
+  stageId,
+  state,
+}) => {
+  const { fill, stroke } = dominoColors(state);
   return (
-    <svg viewBox="0 0 48 56" className={className} aria-hidden="true">
-      <line x1="4" y1="49" x2="44" y2="49" stroke="#CFC7B8" strokeWidth="1.4" />
-      <g transform={rotation}>
+    <>
         <rect
           x="13"
           y="7"
@@ -173,10 +174,73 @@ const DominoGlyph: React.FC<DominoGlyphProps> = ({ stageId, state, className = '
             strokeOpacity="0.9"
           />
         )}
+      </>
+  );
+};
+
+const DominoGlyph: React.FC<DominoGlyphProps> = ({ stageId, state, className = 'w-8 h-10' }) => {
+  const rotation = state === 'broken' ? 'rotate(22 24 48)' : state === 'toppled' ? 'rotate(64 24 48)' : '';
+
+  return (
+    <svg viewBox="0 0 48 56" className={className} aria-hidden="true">
+      <line x1="4" y1="49" x2="44" y2="49" stroke="#CFC7B8" strokeWidth="1.4" />
+      <g transform={rotation}>
+        <DominoFace stageId={stageId} state={state} />
       </g>
     </svg>
   );
 };
+
+/** Hero picture: domino 1 breaks and tips into domino 2; dominoes 3 and 4 still stand. */
+const HERO_DOMINOES: { stageId: DominoStage['id']; state: DominoGlyphProps['state']; angle: number; label: string }[] = [
+  { stageId: 'detect', state: 'broken', angle: 38, label: '01 · Measure' },
+  { stageId: 'share', state: 'toppled', angle: 14, label: '02 · Share' },
+  { stageId: 'deliver', state: 'standing', angle: 0, label: '03 · Deliver' },
+  { stageId: 'evacuate', state: 'standing', angle: 0, label: '04 · Protect' },
+];
+
+const DominoChainHero: React.FC = () => (
+  <figure className="border border-[#DFD9CE] bg-[#FBF9F5] p-2.5 h-full">
+    <div className="w-full aspect-[16/9] bg-[#F7F4EC] flex items-center justify-center">
+      <svg
+        viewBox="-6 -14 190 84"
+        className="w-[92%] h-auto"
+        role="img"
+        aria-label="Four dominoes: Measure breaks first and tips into Share, while Deliver and Protect are still standing"
+      >
+        <line x1="0" y1="49" x2="178" y2="49" stroke="#CFC7B8" strokeWidth="0.8" />
+        {HERO_DOMINOES.map((d, i) => (
+          <g key={d.stageId} transform={`translate(${i * 44},0)`}>
+            <g transform={`rotate(${d.angle} 35 47)`}>
+              <DominoFace stageId={d.stageId} state={d.state} />
+            </g>
+            <text
+              x="24"
+              y="62"
+              textAnchor="middle"
+              fontFamily="ui-monospace, Menlo, monospace"
+              fontSize="4.2"
+              fontWeight="600"
+              fill="#57534E"
+            >
+              {d.label.toUpperCase()}
+            </text>
+          </g>
+        ))}
+        <text
+          x="2"
+          y="-6"
+          fontFamily="ui-monospace, Menlo, monospace"
+          fontSize="3.6"
+          fontWeight="700"
+          fill="#C2410C"
+        >
+          BREAKS FIRST, THEN KNOCKS THE REST OVER →
+        </text>
+      </svg>
+    </div>
+  </figure>
+);
 
 const DOMINO_STAGES: DominoStage[] = [
   {
@@ -459,11 +523,7 @@ export const Story2Page: React.FC<Story2PageProps> = ({ onNavigate }) => {
         <section id="story2-dominos" className="scroll-mt-24 -mt-4">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-7">
-              <IllustrationFrame
-                src={dominoChainImg}
-                alt="Editorial woodcut illustration of four standing and tipping dominoes etched with weather instruments"
-                aspectClass="aspect-[16/9]"
-              />
+              <DominoChainHero />
             </div>
             <div className="lg:col-span-5 border border-[#0F766E]/45 bg-[#FBF9F5] flex flex-col">
               <div className="px-4 py-2.5 border-b border-[#DFD9CE] font-mono text-[11px] uppercase tracking-wider font-semibold text-[#0F766E]">
